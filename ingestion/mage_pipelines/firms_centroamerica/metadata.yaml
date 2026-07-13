@@ -1,0 +1,21 @@
+name: firms_centroamerica
+type: python
+description: >
+  Pipeline de ingesta orquestado por Mage AI. Se ejecuta cada hora (trigger
+  time-based) y descarga, transforma y carga las detecciones activas de
+  incendios de NASA FIRMS (VIIRS) para los 7 países de Centroamérica.
+blocks:
+  - uuid: data_loader_firms
+    type: data_loader
+    file: data_loader_firms.py
+  - uuid: transformer_geopandas
+    type: transformer
+    file: transformer_geopandas.py
+    upstream_blocks: [data_loader_firms]
+  - uuid: data_exporter_postgis
+    type: data_exporter
+    file: data_exporter_postgis.py
+    upstream_blocks: [transformer_geopandas]
+schedule:
+  type: time
+  interval: "@hourly"

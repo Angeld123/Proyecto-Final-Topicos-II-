@@ -1,0 +1,93 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitectura" id="arch1">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Fuente externa -->
+        <mxCell id="src" value="NASA FIRMS API&#10;(VIIRS / MODIS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="150" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- INGESTA -->
+        <mxCell id="ingest_group" value="INGESTA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="240" y="180" width="220" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="mage" value="Mage AI&#10;(orquestación, scheduling)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="loader" value="data_loader:&#10;descarga CSV por bbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="260" y="300" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="docker1" value="Docker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="370" width="180" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESAMIENTO -->
+        <mxCell id="proc_group" value="PROCESAMIENTO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="500" y="180" width="220" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="transform" value="transformer:&#10;Pandas / GeoPandas&#10;(limpieza, geometrías,&#10;asignación de país)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="220" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="exporter" value="data_exporter:&#10;UPSERT a PostGIS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="520" y="330" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ALMACENAMIENTO -->
+        <mxCell id="store_group" value="ALMACENAMIENTO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="760" y="180" width="220" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="postgis" value="PostgreSQL + PostGIS&#10;core.fire_detection&#10;core.sensor / core.country&#10;core.v_fire_detection_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="240" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- CONSUMO -->
+        <mxCell id="consume_group" value="CONSUMO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1020" y="120" width="300" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="fastapi" value="FastAPI&#10;/detecciones-recientes&#10;/detecciones-cercanas&#10;/resumen-por-pais&#10;(Swagger en /docs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="160" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="streamlit" value="Streamlit&#10;Dashboard geoespacial" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="300" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Usuario final" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="400" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Docker global -->
+        <mxCell id="docker_all" value="Todo el stack contenerizado con Docker Compose" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="460" width="1080" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Flechas -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="src" target="loader">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="loader" target="transform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="transform" target="exporter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="exporter" target="postgis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="postgis" target="fastapi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="fastapi" target="streamlit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="streamlit" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="mage" target="loader">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

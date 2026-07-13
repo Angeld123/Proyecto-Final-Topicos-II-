@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ERD" id="erd1">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- core.country -->
+        <mxCell id="country" value="core.country" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="country">
+          <mxGeometry y="30" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r1c1" value="PK  country_code (CHAR3)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="country_r1">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r2" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="country">
+          <mxGeometry y="60" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r2c1" value="country_name (VARCHAR)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="country_r2">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r3" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="country">
+          <mxGeometry y="90" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="country_r3c1" value="boundary (GEOMETRY MULTIPOLYGON)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="country_r3">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- core.sensor -->
+        <mxCell id="sensor" value="core.sensor" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="sensor">
+          <mxGeometry y="30" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r1c1" value="PK  sensor_id (SERIAL)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="sensor_r1">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r2" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="sensor">
+          <mxGeometry y="60" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r2c1" value="source (VARCHAR, UNIQUE)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="sensor_r2">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r3" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="sensor">
+          <mxGeometry y="90" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r3c1" value="satellite (VARCHAR)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="sensor_r3">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r4" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="sensor">
+          <mxGeometry y="120" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_r4c1" value="nominal_resolution_m (INT)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="sensor_r4">
+          <mxGeometry width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- core.fire_detection -->
+        <mxCell id="fire" value="core.fire_detection" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fr1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="30" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr1c" value="PK  detection_id (BIGSERIAL)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr1"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr2" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="60" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr2c" value="FK  sensor_id -&gt; core.sensor" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr2"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr3" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="90" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr3c" value="FK  country_code -&gt; core.country" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr3"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr4" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="120" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr4c" value="latitude / longitude (DOUBLE)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr4"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr5" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="150" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr5c" value="location (GEOGRAPHY POINT,4326)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr5"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr6" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="180" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr6c" value="acquired_at (TIMESTAMPTZ)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr6"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr7" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="210" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr7c" value="frp / bright_ti4 / bright_ti5 (NUMERIC)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr7"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr8" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="240" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr8c" value="scan / track (NUMERIC)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr8"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr9" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="270" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr9c" value="confidence (VARCHAR)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr9"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr10" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="300" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr10c" value="daynight (CHAR1)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr10"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr11" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="330" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr11c" value="version (VARCHAR)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr11"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr12" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="360" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr12c" value="source_row_hash (VARCHAR, UNIQUE)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr12"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr13" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;" vertex="1" parent="fire"><mxGeometry y="390" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="fr13c" value="created_at (TIMESTAMPTZ)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="fr13"><mxGeometry width="300" height="30" as="geometry" /></mxCell>
+
+        <!-- vista -->
+        <mxCell id="view" value="VIEW core.v_fire_detection_api&#10;(join fire_detection + sensor + country,&#10;consumida por FastAPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="220" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones -->
+        <mxCell id="rel1" style="edgeStyle=entityRelationEdgeStyle;fontSize=11;html=1;startArrow=ERone;endArrow=ERmany;" edge="1" parent="1" source="country" target="fire">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" style="edgeStyle=entityRelationEdgeStyle;fontSize=11;html=1;startArrow=ERone;endArrow=ERmany;" edge="1" parent="1" source="sensor" target="fire">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" style="edgeStyle=entityRelationEdgeStyle;fontSize=11;html=1;dashed=1;" edge="1" parent="1" source="fire" target="view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

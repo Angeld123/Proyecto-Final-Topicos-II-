@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: firms_db
+    environment:
+      POSTGRES_DB: firms
+      POSTGRES_USER: firms_user
+      POSTGRES_PASSWORD: firms_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U firms_user -d firms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mage:
+    image: mageai/mageai:latest
+    container_name: firms_mage
+    ports:
+      - "6789:6789"
+    environment:
+      REQUIRE_USER_AUTHENTICATION: "false"
+      POSTGRES_DSN: "host=db port=5432 dbname=firms user=firms_user password=firms_pass"
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY}
+    volumes:
+      - ./ingestion:/home/src
+    depends_on:
+      db:
+        condition: service_healthy
+    command: bash -c "pip install --no-cache-dir -r /home/src/requirements.txt && mage start firms_ingestion"
+
+  ingest-once:
+    image: python:3.11-slim
+    container_name: firms_ingest_once
+    working_dir: /app
+    environment:
+      POSTGRES_DSN: "host=db port=5432 dbname=firms user=firms_user password=firms_pass"
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY}
+    volumes:
+      - ./ingestion:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: bash -c "pip install --no-cache-dir -r requirements.txt && python run_pipeline.py"
+
+  api:
+    build: ./api
+    container_name: firms_api
+    restart: unless-stopped
+    environment:
+      POSTGRES_DSN: "host=db port=5432 dbname=firms user=firms_user password=firms_pass"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  dashboard:
+    build: ./dashboard
+    container_name: firms_dashboard
+    restart: unless-stopped
+    environment:
+      API_URL: "http://api:8000"
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
